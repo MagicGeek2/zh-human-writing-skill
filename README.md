@@ -32,6 +32,7 @@
 - `zh-human-writing/scripts/audit_text.py`：轻量审稿脚本，只提示高频信号，不判定文本来源。
 - `zh-human-writing/scripts/content_contract.py`：内容契约检查脚本。
 - `zh-human-writing/tests/eval_cases.md`：人工和 agent 回归用例。
+- `scripts/dev-skill.sh`：开发态调试入口，直接读取仓库源码版本，不安装到本机 Codex 技能目录。
 
 ## 开发验证
 
@@ -49,9 +50,32 @@ printf '随着技术的快速发展，这一方案具有重要意义。' | uv ru
 - 内容契约显示 patterns、genres、examples、eval_cases 全部 PASS。
 - 审稿脚本输出 `BG001` 和 `MAG001`。
 
-## 本地安装
+## 开发态调试
 
-安装到当前 Codex 技能目录：
+日常开发优先使用仓库内的开发态入口。它会把当前 `SKILL.md` 和 `references/` 组装成一次性提示交给 Codex，不会复制、覆盖或安装到本机技能目录。
+
+```bash
+scripts/dev-skill.sh --prompt '使用 zh-human-writing 改写这段项目汇报：随着技术的快速发展，我们打造全流程闭环。'
+```
+
+也可以从 stdin 传入任务：
+
+```bash
+printf '审稿：我们通过赋能业务，助力效率迈上新台阶。' | scripts/dev-skill.sh
+```
+
+调试提示组装结果时，不调用 Codex：
+
+```bash
+scripts/dev-skill.sh --print-prompt --prompt '改写：打造智能化闭环。'
+```
+
+这条链路适合检查 skill 规则、参考文件和输出风格。它不验证 Codex 的技能发现机制。
+
+## 本地安装集成验证
+
+只有在需要验证 Codex 是否能发现并加载这个 skill 时，才安装到当前 Codex 技能目录：
+
 
 ```bash
 scripts/install-local.sh

@@ -14,6 +14,9 @@
 │   └── upstream/
 │       ├── humanizer/
 │       └── prpm-human-writing/
+├── .codex/
+│   └── skills/
+│       └── zh-human-writing -> ../../zh-human-writing
 └── zh-human-writing/
     ├── SKILL.md
     ├── references/
@@ -32,7 +35,7 @@
 - `zh-human-writing/scripts/audit_text.py`：轻量审稿脚本，只提示高频信号，不判定文本来源。
 - `zh-human-writing/scripts/content_contract.py`：内容契约检查脚本。
 - `zh-human-writing/tests/eval_cases.md`：人工和 agent 回归用例。
-- `scripts/dev-skill.sh`：开发态调试入口，直接读取仓库源码版本，不安装到本机 Codex 技能目录。
+- `.codex/skills/zh-human-writing`：Codex App 项目级 skill 入口，指向 `zh-human-writing/` 源码目录。
 
 ## 开发验证
 
@@ -52,30 +55,24 @@ printf '随着技术的快速发展，这一方案具有重要意义。' | uv ru
 
 ## 开发态调试
 
-日常开发优先使用仓库内的开发态入口。它会把当前 `SKILL.md` 和 `references/` 组装成一次性提示交给 Codex，不会复制、覆盖或安装到本机技能目录。
+日常开发时，直接用 Codex App 打开本仓库。仓库内已经提供项目级入口：
 
-```bash
-scripts/dev-skill.sh --prompt '使用 zh-human-writing 改写这段项目汇报：随着技术的快速发展，我们打造全流程闭环。'
+```text
+.codex/skills/zh-human-writing -> ../../zh-human-writing
 ```
 
-也可以从 stdin 传入任务：
+这个入口是符号链接，不是复制目录。修改 `zh-human-writing/SKILL.md` 或 `zh-human-writing/references/` 后，Codex App 读取到的就是当前仓库版本，不需要反复安装到本机全局技能目录。
 
-```bash
-printf '审稿：我们通过赋能业务，助力效率迈上新台阶。' | scripts/dev-skill.sh
+在 App 中新开或刷新本项目会话后，可以直接用类似提示测试：
+
+```text
+使用 zh-human-writing 改写这段项目汇报，去掉空泛宣传腔：
+随着技术的快速发展，我们打造全流程闭环，助力业务效率迈上新台阶。
 ```
-
-调试提示组装结果时，不调用 Codex：
-
-```bash
-scripts/dev-skill.sh --print-prompt --prompt '改写：打造智能化闭环。'
-```
-
-这条链路适合检查 skill 规则、参考文件和输出风格。它不验证 Codex 的技能发现机制。
 
 ## 本地安装集成验证
 
-只有在需要验证 Codex 是否能发现并加载这个 skill 时，才安装到当前 Codex 技能目录：
-
+只有在需要验证全局安装链路时，才安装到当前 Codex 技能目录：
 
 ```bash
 scripts/install-local.sh

@@ -2,7 +2,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-LOCAL_SKILL_ENTRY = ROOT / ".codex" / "skills" / "zh-human-writing"
+LOCAL_SKILL_ENTRY = ROOT / ".codex" / "skills" / "中文人味写作"
 SOURCE_SKILL_DIR = ROOT / "zh-human-writing"
 
 

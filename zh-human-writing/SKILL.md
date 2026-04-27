@@ -1,6 +1,10 @@
 ---
-name: zh-human-writing
-description: Use when writing, rewriting, or reviewing Chinese text that should sound natural, specific, and human-written, especially when the user says AI味, 没人味, 润色, 改写, 口播稿, 文章, 项目汇报, 中文写作, or 去AI痕迹.
+name: 中文人味写作
+aliases:
+  - zh-human-writing
+  - 中文写作
+  - 去AI味写作
+description: 面向中文写作、改写和审稿，让文本更自然、具体、符合体裁；适用于 AI味、没人味、润色、改写、口播稿、文章、项目汇报、中文写作等任务。
 license: MIT
 compatibility: Codex, Claude Code, OpenCode, and other Agent Skills compatible tools
 ---

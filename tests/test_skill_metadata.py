@@ -14,7 +14,8 @@ def test_skill_frontmatter_matches_directory_name():
     text = read_text(SKILL_FILE)
     assert text.startswith("---\n")
     frontmatter = text.split("---", 2)[1]
-    assert "name: zh-human-writing" in frontmatter
+    assert "name: 中文人味写作" in frontmatter
+    assert "zh-human-writing" in frontmatter
     assert "description:" in frontmatter
     assert "AI味" in frontmatter
     assert "中文写作" in frontmatter

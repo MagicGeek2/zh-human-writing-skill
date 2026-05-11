@@ -4,6 +4,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SKILL_DIR = ROOT / "zh-human-writing"
 SKILL_FILE = SKILL_DIR / "SKILL.md"
+TRANSLATION_DIR = ROOT / "translation-craft"
+TRANSLATION_FILE = TRANSLATION_DIR / "SKILL.md"
 
 
 def read_text(path: Path) -> str:
@@ -14,8 +16,8 @@ def test_skill_frontmatter_matches_directory_name():
     text = read_text(SKILL_FILE)
     assert text.startswith("---\n")
     frontmatter = text.split("---", 2)[1]
-    assert "name: 中文人味写作" in frontmatter
-    assert "zh-human-writing" in frontmatter
+    assert "name: zh-human-writing" in frontmatter
+    assert "中文人味写作" in text
     assert "description:" in frontmatter
     assert "AI味" in frontmatter
     assert "中文写作" in frontmatter
@@ -28,6 +30,8 @@ def test_required_reference_files_are_one_hop_from_skill_entrypoint():
         "references/genre-guides-zh.md",
         "references/voice-calibration-zh.md",
         "references/examples-zh.md",
+        "references/copy-edit-checklist-zh.md",
+        "references/natural-writing-quality-rubric-zh.md",
     ]
     for relative_path in required:
         assert (SKILL_DIR / relative_path).exists()
@@ -68,3 +72,25 @@ def test_skill_entrypoint_contains_runtime_contracts():
 def test_skill_entrypoint_stays_compact():
     line_count = len(read_text(SKILL_FILE).splitlines())
     assert line_count <= 220
+
+
+def test_zh_human_writing_routes_translation_to_translation_craft():
+    text = read_text(SKILL_FILE)
+    assert "translation-craft" in text
+    assert "中英互译" in text
+    assert "references/copy-edit-checklist-zh.md" in text
+    assert "references/natural-writing-quality-rubric-zh.md" in text
+
+
+def test_translation_craft_skill_has_domain_reference_and_boundaries():
+    text = read_text(TRANSLATION_FILE)
+    reference = TRANSLATION_DIR / "references" / "domain-checklists.md"
+    assert text.startswith("---\n")
+    assert "name: translation-craft" in text
+    assert "description:" in text
+    assert "references/domain-checklists.md" in text
+    assert "专业人士复核" in text
+    assert reference.exists()
+    reference_text = read_text(reference)
+    for phrase in ["学术", "商务", "技术", "法律"]:
+        assert phrase in reference_text

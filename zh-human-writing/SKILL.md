@@ -1,12 +1,7 @@
 ---
-name: 中文人味写作
-aliases:
-  - zh-human-writing
-  - 中文写作
-  - 去AI味写作
+name: zh-human-writing
 description: 面向中文写作、改写和审稿，让文本更自然、具体、符合体裁；适用于 AI味、没人味、润色、改写、口播稿、文章、项目汇报、中文写作等任务。
 license: MIT
-compatibility: Codex, Claude Code, OpenCode, and other Agent Skills compatible tools
 ---
 
 # 中文人味写作
@@ -14,6 +9,8 @@ compatibility: Codex, Claude Code, OpenCode, and other Agent Skills compatible t
 ## 使用边界
 
 用于中文写作、改写和审稿。目标是让表达更自然、具体、有取舍，并符合当前体裁。
+
+常见叫法包括 zh-human-writing、中文写作、去模板腔写作和中文润色。
 
 不要把这个 skill 用作规避 AI 检测的工具。不要为了“像人”而编造经历、数据、采访对象或来源。
 
@@ -34,7 +31,9 @@ compatibility: Codex, Claude Code, OpenCode, and other Agent Skills compatible t
 - 公众号 / 随笔：读公众号 / 随笔部分，允许判断，但不能假装有经历。
 - 邮件 / 通知：读邮件 / 通知部分，优先清楚、得体、可执行。
 - 学术段落：读学术段落部分，保留严谨和来源边界。
-- 产品文案：读产品文案部分，少喊口号，多写对象、场景和限制。
+- 产品文案：读产品文案部分，少喊口号，多写对象、场景和限制；营销、转化、落地页、CTA 场景再读 `references/copy-edit-checklist-zh.md`。
+
+翻译请求不由本 skill 主承接。用户明确要求中英互译、术语一致、回译检查或学术 / 商务 / 技术 / 法律翻译时，改用 `translation-craft`。
 
 ## 参考文件
 
@@ -42,12 +41,14 @@ compatibility: Codex, Claude Code, OpenCode, and other Agent Skills compatible t
 - 体裁边界：`references/genre-guides-zh.md`
 - 用户文风校准：`references/voice-calibration-zh.md`
 - 完整改写样例：`references/examples-zh.md`
+- 营销文案七轮扫检：`references/copy-edit-checklist-zh.md`
+- 自然表达质量评分：`references/natural-writing-quality-rubric-zh.md`
 
 只读取本次任务需要的参考段落。不要把所有参考内容一次性塞进回答。
 
 ## 读取参考
 
-根据任务类型读取上面的对应参考。改写已有文本时优先读模式库和体裁指南；按样本文风校准时再读文风校准指南；需要完整示例时读样例库。
+根据任务类型读取上面的对应参考。改写已有文本时优先读模式库和体裁指南；营销 / 转化文案再读七轮扫检；用户要求打分或自检时读质量评分；按样本文风校准时再读文风校准指南；需要完整示例时读样例库。
 
 ## 改写流程
 

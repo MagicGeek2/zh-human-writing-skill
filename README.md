@@ -1,6 +1,6 @@
 # 中文人味写作 Skill
 
-这个项目用于开发面向中文用户的 Agent Skill，中文名为“中文人味写作”，内部目录 slug 保留为 `zh-human-writing`。它帮助 Codex、Claude Code、OpenCode 等代理在中文写作、改写、审稿时写得更具体、更自然、更符合体裁。
+这个项目用于开发面向中文用户的 Agent Skill，中文名为“中文人味写作”，内部目录 slug 保留为 `zh-human-writing`。它帮助 Codex、Claude Code、OpenCode 等代理在中文写作、改写、审稿时写得更具体、更自然、更符合体裁。仓库同时维护独立的 `translation-craft`，用于中英双向专业翻译、术语一致和回译检查。
 
 它不做 AI 检测规避，也不鼓励编造经历、数据、采访对象、研究来源或用户反馈。这个 skill 的边界是提升表达质量和保留作者声音。
 
@@ -16,7 +16,11 @@
 │       └── prpm-human-writing/
 ├── .codex/
 │   └── skills/
-│       └── 中文人味写作 -> ../../zh-human-writing
+│       ├── 中文人味写作 -> ../../zh-human-writing
+│       └── translation-craft -> ../../translation-craft
+├── translation-craft/
+│   ├── SKILL.md
+│   └── references/
 └── zh-human-writing/
     ├── SKILL.md
     ├── references/
@@ -31,7 +35,8 @@
 - `references/upstream/humanizer/`：`blader/humanizer` 的关键参考快照。
 - `references/upstream/prpm-human-writing/`：`pr-pm/prpm` 中 `human-writing` skill 的关键参考快照。
 - `zh-human-writing/SKILL.md`：Agent Skill 入口，用户可见名称为“中文人味写作”，目录 slug 为 `zh-human-writing`。
-- `zh-human-writing/references/`：中文模式库、体裁指南、文风校准方法和完整样例。
+- `zh-human-writing/references/`：中文模式库、体裁指南、文风校准方法、营销文案扫检、自然表达评分和完整样例。
+- `translation-craft/`：中英双向专业翻译 skill，含学术、商务、技术、法律翻译检查表。
 - `zh-human-writing/scripts/audit_text.py`：轻量审稿脚本，只提示高频信号，不判定文本来源。
 - `zh-human-writing/scripts/content_contract.py`：内容契约检查脚本。
 - `zh-human-writing/tests/eval_cases.md`：人工和 agent 回归用例。
@@ -50,7 +55,7 @@ printf '随着技术的快速发展，这一方案具有重要意义。' | uv ru
 预期结果：
 
 - `pytest` 全部通过。
-- 内容契约显示 patterns、genres、examples、eval_cases 全部 PASS。
+- 内容契约显示 patterns、genres、examples、eval_cases 全部 PASS；skill metadata 测试会检查 `translation-craft` 和新增 references。
 - 审稿脚本输出 `BG001` 和 `MAG001`。
 
 ## 开发态调试
@@ -80,9 +85,9 @@ scripts/install-local.sh
 
 安装后重启 Codex，让技能目录重新被发现。
 
-安装脚本使用 `CODEX_HOME`，未设置时默认写入 `$HOME/.codex/skills/zh-human-writing`。
+安装脚本使用 `SKILL_ROOT` 指定目标技能目录；未设置时默认写入 `$HOME/.agents/skills`。脚本会安装 `zh-human-writing` 和 `translation-craft` 两个 skill。
 
-脚本使用镜像同步，会覆盖目标 `zh-human-writing` 技能目录中不再存在于本仓库的旧文件。
+脚本使用镜像同步，会覆盖目标同名技能目录中不再存在于本仓库的旧文件。安装前如需保留旧版，请先备份目标目录。若目标同名 skill 是符号链接或非目录，脚本会拒绝安装，避免同步到意外位置。
 
 ## 手动 smoke prompt
 

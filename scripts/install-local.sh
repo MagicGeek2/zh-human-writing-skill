@@ -1,14 +1,34 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-skill_name="zh-human-writing"
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-source_dir="$repo_root/$skill_name"
-codex_home="${CODEX_HOME:-$HOME/.codex}"
-target_dir="$codex_home/skills/$skill_name"
+skill_root="${SKILL_ROOT:-${AGENTS_HOME:-$HOME/.agents}/skills}"
+skill_names=("zh-human-writing" "translation-craft")
 
-mkdir -p "$target_dir"
-rsync -a --delete "$source_dir/" "$target_dir/"
+mkdir -p "$skill_root"
 
-echo "Installed $skill_name to \$CODEX_HOME/skills/$skill_name"
-echo "Restart Codex before expecting the skill to be rediscovered."
+for skill_name in "${skill_names[@]}"; do
+  source_dir="$repo_root/$skill_name"
+  target_dir="$skill_root/$skill_name"
+
+  if [[ ! -d "$source_dir" ]]; then
+    echo "Missing source skill: $source_dir" >&2
+    exit 1
+  fi
+
+  if [[ -L "$target_dir" ]]; then
+    echo "Refusing to install $skill_name: target is a symlink: $target_dir" >&2
+    exit 1
+  fi
+
+  if [[ -e "$target_dir" && ! -d "$target_dir" ]]; then
+    echo "Refusing to install $skill_name: target exists and is not a directory: $target_dir" >&2
+    exit 1
+  fi
+
+  mkdir -p "$target_dir"
+  rsync -a --delete --delete-excluded --exclude '.DS_Store' "$source_dir/" "$target_dir/"
+  echo "Installed $skill_name to $skill_root/$skill_name"
+done
+
+echo "Restart Codex before expecting installed skills to be rediscovered."
